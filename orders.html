@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders</title>
+
+<style>
+ body{margin:0;font-family:Poppins;background:#fff7ec;}
+ header{background:#7a4b2d;padding:18px 30px;color:white;font-size:24px;font-weight:600;}
+ .box{width:80%;margin:40px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.1);}
+ .item{display:flex;justify-content:space-between;margin-bottom:10px;font-size:16px;}
+ .none{text-align:center;font-size:18px;color:#7a4b2d;margin-top:20px;}
+</style>
+</head>
+
+<body>
+<header>My Orders</header>
+
+<div class="box">
+  <h2>Your Previous Orders:</h2>
+
+  <div id="ordersList"></div>
+</div>
+
+<script>
+ let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+ let list = document.getElementById("ordersList");
+
+ if (orders.length === 0){
+   list.innerHTML = `<p class="none">No orders placed yet.</p>`;
+ } else {
+   orders.forEach(o=>{
+     list.innerHTML += `
+       <div class="item">
+         <span>${o.name}</span>
+         <span>₹${o.amount}</span>
+       </div>`;
+   });
+ }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Placed</title>
+
+<style>
+ body{margin:0;font-family:Poppins;background:linear-gradient(to right,#f7e9d7,#f4d9b5);display:flex;justify-content:center;align-items:center;height:100vh;}
+ .popup{background:white;padding:40px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.2);text-align:center;animation:pop .4s ease;}
+ @keyframes pop{0%{transform:scale(.5);}100%{transform:scale(1);}}
+ .btn{margin-top:25px;padding:12px 20px;font-size:18px;background:#7a4b2d;color:white;border:none;border-radius:10px;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<div class="popup">
+  <h1 style="color:#7a4b2d;">🎉 Order Placed Successfully!</h1>
+  <p style="color:#8c5f36;">Thank you for shopping with us 💛</p>
+  <button class="btn" onclick="goHome()">Go to Home</button>
+</div>
+
+<script>
+ function goHome(){
+   localStorage.clear();
+   window.location.href = "home.html";
+ }
+</script>
+
+</body>
+</html>

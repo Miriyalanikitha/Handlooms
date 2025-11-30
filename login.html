@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handloom Store - Login</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Poppins, sans-serif;
+    background: linear-gradient(to right,#f4d9b5,#f7e9d7);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1000px;
+    height: 550px;
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* LEFT IMAGE SIDE */
+  .left {
+    flex: 1.2;
+    background-image: url('loginpf.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* RIGHT SIDE */
+  .right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.7);
+
+    /* ⭐ FIX: REMOVE ANY BORDER THAT CAUSED THE LONG LINE */
+    border: none !important;
+  }
+
+  /* ⭐ EXTRA FIX: BLOCK THAT REMOVES ANY UNWANTED BORDER */
+  .input-box {
+    border: none !important;
+    outline: none !important;
+  }
+
+  /* ⭐ INNER LOGIN CARD */
+  .login-card {
+    width: 100%;
+    max-width: 360px;
+    background: #fffdf9;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    padding: 30px 32px 26px;
+  }
+
+  h2 {
+    font-size: 28px;
+    color: #7a4b2d;
+    margin: 0 0 6px 0;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .tagline {
+    font-size: 14px;
+    color: #a9744f;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .input-box {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  .input-box input {
+    width: 80%;
+    padding: 13px 42px;
+    border-radius: 10px;
+    border: 1.5px solid #e1d2c0;
+    background: #ffffff;
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .input-box input:focus {
+    border-color: #c29366;
+    box-shadow: 0 0 0 2px rgba(194,147,102,0.2);
+  }
+
+  .input-box img {
+    width: 20px;
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    opacity: .7;
+  }
+
+  button {
+    width: 100%;
+    padding: 13px;
+    background: #7a4b2d;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: .25s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    background: #5c3820;
+  }
+
+  .small-text {
+    margin-top: 14px;
+    text-align: center;
+    color: #7a4b2d;
+    font-size: 14px;
+  }
+
+  a {
+    color: #7a4b2d;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media(max-width: 850px) {
+    .container {
+      flex-direction: column;
+      height: auto;
+    }
+    .left {
+      height: 220px;
+      flex: none;
+    }
+    .right {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="left"></div>
+
+  <div class="right">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+      <p class="tagline">Promoting the beauty of Indian Handlooms ✨</p>
+
+      <form action="home.html">
+        <div class="input-box">
+          <img src="https://cdn-icons-png.flaticon.com/128/8371/8371141.png">
+          <input type="email" placeholder="Enter Email" required />
+        </div>
+
+        <div class="input-box">
+          <img src="https://cdn-icons-png.flaticon.com/128/2889/2889676.png">
+          <input type="password" placeholder="Enter Password" required />
+        </div>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p class="small-text">
+        Don’t have an account? <a href="register.html">Register here</a>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

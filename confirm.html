@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Order Confirmation</title>
+
+<style>
+  body { margin:0; font-family: Poppins; background: linear-gradient(to right,#f7e9d7,#f4d9b5);}
+  header {background:#7a4b2d;padding:18px 30px;color:white;font-size:24px;font-weight:600;}
+  .box {width:80%;background:#ffffffdd;margin:40px auto;padding:30px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.1);}
+  .section-title {color:#7a4b2d;font-size:22px;font-weight:700;margin-bottom:15px;}
+  .details p {margin:6px 0;font-size:16px;color:#7a4b2d;}
+  .item {display:flex;justify-content:space-between;margin-bottom:15px;color:#7a4b2d;font-weight:600;}
+  .btn {background:#7a4b2d;color:white;border:none;padding:12px 22px;border-radius:8px;font-size:18px;cursor:pointer;width:100%;margin-top:30px;}
+</style>
+</head>
+
+<body>
+
+<header>Confirm Your Order</header>
+
+<div class="box">
+
+  <!-- Customer Details -->
+  <h2 class="section-title">Customer Details</h2>
+  <div class="details">
+    <p><b>Name:</b> <span id="custName"></span></p>
+    <p><b>Email:</b> <span id="custEmail"></span></p>
+    <p><b>Phone:</b> <span id="custPhone"></span></p>
+    <p><b>Address:</b> <span id="custAddress"></span></p>
+    <p><b>Pincode:</b> <span id="custPin"></span></p>
+  </div>
+
+  <hr style="border:1px solid #d9b89a;margin:25px 0;">
+
+  <!-- Order Summary -->
+  <h2 class="section-title">Order Summary</h2>
+  <div id="items"></div>
+
+  <h3 style="margin-top:20px;color:#7a4b2d;">Grand Total: ₹<span id="total"></span></h3>
+
+  <button class="btn" onclick="goPayment()">Proceed to Payment</button>
+</div>
+
+<script>
+  // Fetch saved billing details
+  document.getElementById("custName").innerText = localStorage.getItem("cust_name");
+  document.getElementById("custEmail").innerText = localStorage.getItem("cust_email");
+  document.getElementById("custPhone").innerText = localStorage.getItem("cust_phone");
+  document.getElementById("custAddress").innerText = localStorage.getItem("cust_address");
+  document.getElementById("custPin").innerText = localStorage.getItem("cust_pin");
+
+  let qty1 = parseInt(localStorage.getItem("qty1"))||0;
+  let qty2 = parseInt(localStorage.getItem("qty2"))||0;
+  let price1 = parseInt(localStorage.getItem("price1"));
+  let price2 = parseInt(localStorage.getItem("price2"));
+  let name1 = localStorage.getItem("name1");
+  let name2 = localStorage.getItem("name2");
+  let total = parseInt(localStorage.getItem("total")) || 0;
+
+  let boxItems = document.getElementById("items");
+
+  if(qty1>0) boxItems.innerHTML += `<div class="item"><span>${name1} (x${qty1})</span><span>₹${qty1*price1}</span></div>`;
+  if(qty2>0) boxItems.innerHTML += `<div class="item"><span>${name2} (x${qty2})</span><span>₹${qty2*price2}</span></div>`;
+
+  document.getElementById("total").innerText = total;
+
+  function goPayment(){
+    window.location.href = "payment.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handloom Promotion - Home</title>
+
+<style>
+  body{
+    margin:0;
+    font-family:Poppins;
+    background:linear-gradient(to right,#f7e9d7,#f4d9b5);
+    animation:fadeIn 1s ease;
+    scroll-behavior:smooth;
+  }
+
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+  nav{
+    background:#7a4b2d;
+    padding:15px 30px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:22px;
+    font-weight:600;
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+
+  nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:16px;
+  }
+
+  /* ======================= TRANSPARENT OFFER SLIDER ======================= */
+
+  /* ======================= FULL TRANSPARENT IMAGE OFFER SLIDER ======================= */
+
+#offerSlider{
+  width:85%;
+  margin:30px auto;
+  position:relative;
+  height:180px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+
+/* Each slide */
+.offerItem{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .8s ease;
+}
+
+.offerItem img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0.90; /* keeps transparency look */
+}
+
+/* Text box */
+#offerSlider{
+  width:85%;
+  margin:30px auto;
+  position:relative;
+  height:200px;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+
+.offerItem{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 0.8s ease;
+}
+
+.offerItem img{
+  width:100%;
+  height:100%;
+  object-fit:cover;  /* your image fills fully */
+  border-radius:22px;
+}
+
+.offerText{
+  position:absolute;
+  left:50%;
+  bottom:15px;
+  transform:translateX(-50%);
+  /*background:rgba(0,0,0,0.5);*/
+  padding:10px 22px;
+  border-radius:12px;
+  color:white;
+  font-size:20px;
+  font-weight:600;
+  text-shadow:0 2px 6px rgba(0,0,0,0.5);
+}
+
+.activeOffer{
+  opacity:1;
+}
+
+
+  .offerBg{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:160px;
+    height:160px;
+    opacity:0.15;
+    transform:translate(-50%, -50%);
+    pointer-events:none;
+  }
+
+  .offerItem span{
+    position:relative;
+    z-index:5;
+  }
+
+  /* SEARCH */
+  #searchBar{
+    width:70%;
+    padding:12px 18px;
+    border-radius:25px;
+    border:1px solid #c9a78c;
+    font-size:16px;
+    outline:none;
+    margin:20px auto;
+    display:block;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+  }
+
+  .hero{
+    text-align:center;
+    padding:30px;
+    color:#7a4b2d;
+  }
+
+  .products{
+    width:85%;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+  }
+
+  .product-card{
+    background:#ffffffdd;
+    border-radius:15px;
+    padding:18px;
+    text-align:center;
+    box-shadow:0 6px 15px rgba(0,0,0,.2);
+    transition:.3s;
+    animation:popIn .4s ease forwards;
+    opacity:0;
+  }
+
+  @keyframes popIn {
+    from {transform:scale(.8);opacity:0;}
+    to {transform:scale(1);opacity:1;}
+  }
+
+  .product-card:hover{ transform:translateY(-6px); }
+
+  .product-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border-radius:12px;
+    border:2px solid #d7b59a;
+  }
+
+  .cart-btn{
+    padding:10px 20px;
+    background:#7a4b2d;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+  }
+
+  /* POPUP */
+  #popup {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background:#7a4b2d;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    display:none;
+    font-size:16px;
+  }
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  Handloom Store
+  <div>
+    <a href="home.html">Home</a>
+    <a href="cart.html">Cart</a>
+    <a href="orders.html">My Orders</a>
+    <a href="login.html">Logout</a>
+  </div>
+</nav>
+
+<!-- SEARCH -->
+<input id="searchBar" placeholder="Search sarees, dupattas, kurtis…">
+
+<!-- ======================= TRANSPARENT OFFER SLIDER ======================= -->
+<div id="offerSlider">
+
+  <div class="offerItem activeOffer">
+    <img src="cotton.jpg">  <!-- YOUR IMAGE -->
+    <div class="offerText">✨ Festive Sale: Flat 30% OFF on Sarees!</div>
+  </div>
+
+  <div class="offerItem">
+    <img src="cott2.jpg">  <!-- YOUR IMAGE -->
+    <div class="offerText">💛 Free Shipping on Orders Above ₹2000!</div>
+  </div>
+
+  <div class="offerItem">
+    <img src="cott3.jpg">  <!-- YOUR IMAGE -->
+    <div class="offerText">🌸 New Arrivals: Handloom Cotton Sets</div>
+  </div>
+
+</div>
+
+
+<!-- HERO TEXT -->
+<div class="hero">
+  <h1>Discover the Beauty of Handlooms ✨</h1>
+  <p>Pure tradition woven with love, culture, and identity.</p>
+</div>
+
+<!-- PRODUCT LIST -->
+<div class="products">
+
+  <div class="product-card">
+    <img src="Handloom Silk Saree.png">
+    <h3>Handloom Silk Saree</h3>
+    <p>₹3499</p>
+    <button class="cart-btn" onclick="addToCart(1)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="Ikat Cotton Dupatta.png">
+    <h3>Ikat Cotton Dupatta</h3>
+    <p>₹999</p>
+    <button class="cart-btn" onclick="addToCart(2)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="Pochampally_Saree.jpg">
+    <h3>Pochampally Saree</h3>
+    <p>₹2799</p>
+    <button class="cart-btn" onclick="addToCart(3)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="Banarasi.png">
+    <h3>Banarasi Dupatta</h3>
+    <p>₹1599</p>
+    <button class="cart-btn" onclick="addToCart(4)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="Kalamkari Kurti.png">
+    <h3>Kalamkari Kurti</h3>
+    <p>₹1299</p>
+    <button class="cart-btn" onclick="addToCart(5)">Add to Cart</button>
+  </div>
+
+  <div class="product-card">
+    <img src="Handloom Cotton Set.png">
+    <h3>Handloom Cotton Set</h3>
+    <p>₹1699</p>
+    <button class="cart-btn" onclick="addToCart(6)">Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup">Added to cart ✔</div>
+
+
+<!-- CATEGORY SECTION -->
+<h2 style="text-align:center;color:#7a4b2d;margin-top:50px;font-size:26px;">
+  Shop by Category
+</h2>
+
+<div style="
+  width:85%;
+  margin:25px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:20px;
+">
+  <div style="background:#fffdf8;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center;">
+    <img src="saree.jpg" style="width:100%;height:130px;object-fit:cover;border-radius:10px;">
+    <p style="margin-top:10px;color:#7a4b2d;font-weight:600;">Sarees</p>
+  </div>
+
+  <div style="background:#fffdf8;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center;">
+    <img src="duppata.jpg" style="width:100%;height:130px;object-fit:cover;border-radius:10px;">
+    <p style="margin-top:10px;color:#7a4b2d;font-weight:600;">Dupattas</p>
+  </div>
+
+  <div style="background:#fffdf8;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center;">
+    <img src="kurthis.jpg" style="width:100%;height:130px;object-fit:cover;border-radius:10px;">
+    <p style="margin-top:10px;color:#7a4b2d;font-weight:600;">Kurtis</p>
+  </div>
+
+  <div style="background:#fffdf8;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center;">
+    <img src="fabric.jpg" style="width:100%;height:130px;object-fit:cover;border-radius:10px;">
+    <p style="margin-top:10px;color:#7a4b2d;font-weight:600;">Fabrics</p>
+  </div>
+
+  <div style="background:#fffdf8;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center;">
+    <img src="men.jpg" style="width:100%;height:130px;object-fit:cover;border-radius:10px;">
+    <p style="margin-top:10px;color:#7a4b2d;font-weight:600;">Men’s Wear</p>
+  </div>
+</div>
+
+<!-- OFFER BANNER -->
+<div style="
+  width:85%;
+  margin:50px auto;
+  background:#7a4b2d;
+  color:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+">
+  <h2 style="margin:0;font-size:28px;">✨ Festive Handloom Sale ✨</h2>
+  <p style="font-size:18px;margin-top:10px;">
+    Flat <b>30% OFF</b> on selected sarees & ethnic collections
+  </p>
+</div>
+
+<!-- REVIEWS -->
+<h2 style="text-align:center;color:#7a4b2d;margin-top:40px;font-size:26px;">What Our Customers Say 💬</h2>
+
+<div style="
+  width:85%;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+">
+  <div style="background:#ffffffdd;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.15);">
+    <p style="color:#7a4b2d;font-weight:600;">⭐️⭐️⭐️⭐️⭐️</p>
+    <p>“Amazing quality! The saree I bought looks even better in real life.”</p>
+    <p style="font-weight:bold;color:#7a4b2d;">— Anusha R.</p>
+  </div>
+
+  <div style="background:#ffffffdd;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.15);">
+    <p style="color:#7a4b2d;font-weight:600;">⭐️⭐️⭐️⭐️⭐️</p>
+    <p>“Traditional, elegant and super comfortable. Loved the design!”</p>
+    <p style="font-weight:bold;color:#7a4b2d;">— Kavya S.</p>
+  </div>
+
+  <div style="background:#ffffffdd;padding:20px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.15);">
+    <p style="color:#7a4b2d;font-weight:600;">⭐️⭐️⭐️⭐️⭐️</p>
+    <p>“Fast delivery & authentic handloom fabric. Highly recommended!”</p>
+    <p style="font-weight:bold;color:#7a4b2d;">— Keerthi M.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#7a4b2d;color:white;text-align:center;padding:25px;margin-top:40px;">
+  © 2025 Handloom Store • Crafted with ❤️ in India
+</footer>
+
+<script>
+/* ADD TO CART */
+const products = {
+  1: { name:"Handloom Silk Saree", price:3499 },
+  2: { name:"Ikat Cotton Dupatta", price:999 },
+  3: { name:"Pochampally Saree", price:2799 },
+  4: { name:"Banarasi Dupatta", price:1599 },
+  5: { name:"Kalamkari Kurti", price:1299 },
+  6: { name:"Handloom Cotton Set", price:1699 },
+};
+
+function addToCart(id){
+  let qty = localStorage.getItem("qty"+id);
+  qty = qty ? parseInt(qty) + 1 : 1;
+
+  localStorage.setItem("qty"+id, qty);
+  localStorage.setItem("name"+id, products[id].name);
+  localStorage.setItem("price"+id, products[id].price);
+
+  showPopup();
+}
+
+function showPopup(){
+  const pop = document.getElementById("popup");
+  pop.style.display = "block";
+  setTimeout(() => pop.style.display = "none", 1200);
+}
+
+/* ======================= OFFER SLIDER SCRIPT ======================= */
+
+let currentOffer = 0;
+const offers = document.querySelectorAll(".offerItem");
+
+function updateOffer(){
+  offers.forEach(o => o.classList.remove("activeOffer"));
+  offers[currentOffer].classList.add("activeOffer");
+  currentOffer = (currentOffer + 1) % offers.length;
+}
+
+setInterval(updateOffer, 2500);
+
+</script>
+
+</body>
+</html>
